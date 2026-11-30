@@ -31,7 +31,12 @@
     </style>
     <script>
         /* add code to open and close our subscribe form */
-        
+        function openModal(){
+            document.getElementById("mymodal").style.display = "block";
+        }
+        function closeModal(){
+            document.getElementById("mymodal").style.display = "none";
+        }
     </script>
 </head>
 <body>
@@ -46,11 +51,11 @@
         
         <p>Muffin pastry cupcake cheesecake icing lollipop. Jelly beans tootsie roll tootsie roll toffee gummi bears chocolate bar. Tart cake donut fruitcake oat cake sesame snaps jelly cookie icing. Jelly liquorice pudding biscuit cookie sweet roll tootsie roll dessert lollipop.</p>
 
-        <p><a class="button">Subscribe to Our Newsletter</a></p>
+        <p><a class="button" onclick="openModal()">Subscribe to Our Newsletter</a></p>
 
         <!-- make a subscribe form here -->
          <div id="mymodal">
-            <p id="closing">X</p>
+            <p id="closing" onclick="closeModal()">X</p>
             <h2>Subscribe to our Newsletter</h2>
             <form>
                 <label>Your Email:</label><br>
