@@ -7,8 +7,7 @@ nav{display: flex; flex-wrap: wrap; align-items: center; background-color: #0b4f
 nav span{margin-right: auto; color: #ffd166; font-family: georgia, serif; font-size: 1.6em;}
 nav a{color: #FFFFFF; padding: 10px 20px; font-size: 1.1em; border-radius: 1em; text-decoration: none;}
 nav a:hover{background-color: #ffd166; color: #0b4f6c;}
-header img{display: block; width: 100%; height: 300px; object-fit: cover;}
-main{max-width: 1000px; margin: 0 auto; padding: 20px;}
+header img{display: block; width: 100%; height: 300px; object-fit: cover; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 39px) no-repeat, url(../images/wave.svg) bottom / 1200px 40px repeat-x;}main{max-width: 1000px; margin: 0 auto; padding: 20px;}
 main img{display: block; margin: 20px auto; max-width: 100%; border-radius: 1em;}
 .intro{text-align: center;}
 .postcards{display: flex; flex-wrap: wrap;}
@@ -30,8 +29,7 @@ footer p{background-color: #ff7f6b; color: #1f3a46; margin: 0px; padding: 10px;}
     {nav{display: block; text-align: center;}
     nav span{display: block; margin: 0px 0px 10px 0px;}
     nav a{width: 100%; display: block; padding: 10px 0px;}
-    header img{height: 200px;}
-    .postcards img{width: 100%; margin: 10px 0px;}
+    header img{height: 200px; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 19px) no-repeat, url(../images/wave.svg) bottom / 600px 20px repeat-x;}    .postcards img{width: 100%; margin: 10px 0px;}
     .floatleft, .floatright{float: none; width: 100%; margin: 20px 0px;}
     .card{width: 100%; margin: 15px 0px;}
     .category h2{margin: 0px;}
