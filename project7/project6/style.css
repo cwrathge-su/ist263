@@ -1,53 +1,89 @@
-body{font-family: helvetica, sans-serif; background-color: #fbf3e4; margin: 0; color: #1f3a46;}
-h1{font-size: 2em; text-align: center;}
-h2{font-size: 1.5em;}
+/* ---------- Base ---------- */
+html{scroll-behavior: smooth; scroll-padding-top: 100px;}
+body{font-family: helvetica, sans-serif; margin: 0; color: #1f3a46; background-color: #fbf3e4; background-image: radial-gradient(circle at 10% 0%, #ffe9c7 0, transparent 40%), radial-gradient(circle at 90% 30%, #dff3f0 0, transparent 40%); background-attachment: fixed;}
+::selection{background: #ffd166; color: #0b4f6c;}
+h1{font-size: clamp(2.4rem, 6vw, 4rem); text-align: center; text-decoration: underline wavy #ff7f6b; text-decoration-thickness: 3px; text-underline-offset: 12px; margin: 30px 0 50px 0;}
+h2{font-size: 2em;}
 h3{font-size: 1.2em;}
 h1, h2, h3{color: #0b4f6c; font-family: georgia, serif;}
+.skip-link{position: absolute; left: -9999px; top: 10px; z-index: 300; background: #ffd166; color: #0b4f6c; padding: 10px 20px; border-radius: 1em;}
+.skip-link:focus{left: 10px;}
+
+/* ---------- Navigation: floats over the hero image ---------- */
 nav{display: flex; flex-wrap: wrap; align-items: center; background-color: #0b4f6c; padding: 20px; border-bottom: 4px solid #ff7f6b;}
-body nav{position: sticky; top: 0; z-index: 10;}
-nav span{margin-right: auto; color: #ffd166; font-family: georgia, serif; font-size: 1.6em;}
-nav a{color: #FFFFFF; padding: 10px 20px; font-size: 1.1em; border-radius: 1em; text-decoration: none;}
-nav a:hover{background-color: #ffd166; color: #0b4f6c;}
-header img{display: block; width: 100%; height: 300px; object-fit: cover; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 39px) no-repeat, url(../images/wave.svg) bottom / 1200px 40px repeat-x;}
+body > nav{position: fixed; top: 0; left: 0; right: 0; z-index: 100; box-sizing: border-box;}
+nav span{margin-right: auto; color: #ffd166; font-family: georgia, serif; font-size: 1.6em; text-shadow: 0 2px 8px rgba(0,0,0,0.4);}
+nav a{color: #FFFFFF; padding: 10px 20px; font-size: 1.1em; border-radius: 1em; text-decoration: none; text-shadow: 0 1px 6px rgba(0,0,0,0.5); transition: background-color 0.25s, color 0.25s, transform 0.25s;}
+nav a:hover{background-color: #ffd166; color: #0b4f6c; text-shadow: none; transform: translateY(-2px);}
+
+/* ---------- Hero: tall, slowly panning, wavy bottom ---------- */
+header img{display: block; width: 100%; height: clamp(380px, 80vh, 760px); object-fit: cover; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 79px) no-repeat, url(../images/wave.svg) bottom / 1200px 80px repeat-x; animation: pan 40s ease-in-out infinite alternate;}
+@keyframes pan{from{object-position: 50% 10%;} to{object-position: 50% 90%;}}
+
+/* ---------- Content ---------- */
 main{max-width: 1000px; margin: 0 auto; padding: 20px;}
-main img{display: block; margin: 20px auto; max-width: 100%; border-radius: 1em; box-shadow: 0 4px 12px rgba(0,0,0,0.15);}
+main img{display: block; margin: 20px auto; max-width: 100%; border-radius: 1em; box-shadow: 0 6px 18px rgba(0,0,0,0.2);}
 .intro{text-align: center;}
+main p{line-height: 1.7; font-size: 1.05em;}
+
+/* Postcards look like tilted photo prints */
 .postcards{display: flex; flex-wrap: wrap;}
-.postcards img{width: 30%; margin: 1.5%;}
+.postcards img{width: 30%; margin: 1.5%; box-sizing: border-box; border: 8px solid #FFFFFF; border-radius: 0.3em; transition: rotate 0.3s, scale 0.3s, box-shadow 0.3s;}
+.postcards img:nth-child(1){rotate: -3deg;}
+.postcards img:nth-child(2){rotate: 2deg;}
+.postcards img:nth-child(3){rotate: -1.5deg;}
+.postcards img:hover{rotate: 0deg; scale: 1.06; box-shadow: 0 12px 28px rgba(0,0,0,0.3);}
 .floatleft{float: left; width: 35%; margin: 0px 20px 20px 0px;}
 .floatright{float: right; width: 30%; margin: 0px 0px 20px 20px;}
-.category h2{margin: 0px 1.5%; padding-bottom: 5px; border-bottom: 2px solid #ff7f6b;}
+
+/* ---------- Attraction cards ---------- */
+.category h2{margin: 60px 1.5% 20px 1.5%; padding-bottom: 8px; border-bottom: 3px solid #ff7f6b;}
 .card-grid{display: flex; flex-wrap: wrap;}
-.card{background-color: #FFFFFF; border-radius: 1em; width: 30%; margin: 1.5%; color: #1f3a46; text-decoration: none;}
-.card:hover{background-color: #ffd3cb;}
-.card img{width: 100%; height: 200px; object-fit: cover; margin: 0px; border-radius: 1em 1em 0 0; box-shadow: none;}
+.card{background-color: #FFFFFF; border-radius: 1em; width: 30%; margin: 1.5%; color: #1f3a46; text-decoration: none; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: translate 0.3s, box-shadow 0.3s, background-color 0.3s;}
+.card:hover{background-color: #ffd3cb; translate: 0 -10px; box-shadow: 0 16px 32px rgba(11,79,108,0.3);}
+.card img{width: 100%; height: 200px; object-fit: cover; margin: 0px; border-radius: 0; box-shadow: none; transition: transform 0.5s;}
+.card:hover img{transform: scale(1.1);}
 .card h3{margin: 20px 20px 10px 20px;}
 .contact{margin: 10px 20px; padding: 10px; background-color: #e8f7f5; border-radius: 1em;}
 .card ul{margin: 10px 20px 20px 20px; padding-left: 20px;}
-footer{clear: both; background-color: #0b4f6c; margin-top: 30px; text-align: center;}
+
+/* ---------- Footer: wavy top edge ---------- */
+footer{clear: both; position: relative; background-color: #0b4f6c; margin-top: 100px; text-align: center;}
+footer::before{content: ""; position: absolute; left: 0; right: 0; top: -79px; height: 80px; background-color: #0b4f6c; mask: url(../images/wave.svg) center / 1200px 80px repeat-x; transform: scaleY(-1);}
 footer p{background-color: #ff7f6b; color: #1f3a46; margin: 0px; padding: 10px;}
 
+/* ---------- Scroll effects (browsers without support just skip these) ---------- */
+@keyframes rise{from{opacity: 0; transform: translateY(40px);} to{opacity: 1; transform: none;}}
+@keyframes navfill{to{opacity: 1;}}
+@keyframes navline{to{border-bottom-color: #ff7f6b;}}
+@keyframes progress{to{transform: scaleX(1);}}
+@supports (animation-timeline: scroll()){
+    /* Nav starts see-through over the photo and turns solid blue as you scroll */
+    body > nav{background: linear-gradient(rgba(11,79,108,0.85), rgba(11,79,108,0)); border-bottom-color: transparent; animation: navline linear both; animation-timeline: scroll(); animation-range: 0 250px;}
+    body > nav::before{content: ""; position: absolute; inset: 0; z-index: -1; background-color: #0b4f6c; opacity: 0; animation: navfill linear both; animation-timeline: scroll(); animation-range: 0 250px;}
+    /* Coral reading-progress bar across the very top */
+    body::before{content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 5px; background-color: #ff7f6b; transform-origin: 0 50%; transform: scaleX(0); z-index: 200; animation: progress linear both; animation-timeline: scroll(root);}
+    /* Cards and postcards rise into view */
+    .card, .postcards img{animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 40%;}
+}
+
+/* ---------- Phones ---------- */
 @media only screen and (max-width:600px)
     {nav{display: block; text-align: center;}
+    body > nav{position: sticky; background: #0b4f6c; border-bottom-color: #ff7f6b; animation: none;}
+    body > nav::before{display: none;}
     nav span{display: block; margin: 0px 0px 10px 0px;}
     nav a{width: 100%; display: block; padding: 10px 0px;}
-    header img{height: 200px; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 19px) no-repeat, url(../images/wave.svg) bottom / 600px 20px repeat-x;}
+    header img{height: 260px; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 39px) no-repeat, url(../images/wave.svg) bottom / 600px 40px repeat-x;}
+    footer{margin-top: 60px;}
+    footer::before{top: -39px; height: 40px; mask-size: 600px 40px;}
     .postcards img{width: 100%; margin: 10px 0px;}
     .floatleft, .floatright{float: none; width: 100%; margin: 20px 0px;}
-    .category h2{margin: 0px;}
+    .category h2{margin: 40px 0px 10px 0px;}
     .card{width: 100%; margin: 15px 0px;}
     }
 
-.skip {
-  position: absolute;
-  left: -10000px;
-  top: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-.skip:focus {
-  position: static;
-  width: auto;
-  height: auto;
+/* ---------- Respect people who turn animations off ---------- */
+@media (prefers-reduced-motion: reduce){
+    *, *::before{animation: none !important; transition: none !important;}
 }
