@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit LBI</title>
+<meta name="claude:search" content="Visit LBI is an interactive, beach-themed travel guide to Long Beach Island, New Jersey. Explore a clickable island map, a seasonal population slider, a storm and dune simulator, a history timeline, and filterable cards for museums, recreation, shops and restaurants. Has a sunset mode toggle. Resembles a tourism microsite.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a href="#main" class="skip" id="skip">Skip to main content</a>
+<nav>
+  <span>Visit LBI</span>
+  <a href="#home" data-view="home">Home</a>
+  <a href="#history" data-view="history">History of LBI</a>
+  <a href="#living" data-view="living">Living LBI</a>
+  <button id="modeBtn" class="mode" aria-pressed="false" title="Toggle sunset mode">🌅 Sunset</button>
+</nav>
+
+<header class="hero" id="hero" aria-label="Animated beach scene. Click the sky to launch a seagull.">
+  <svg id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated beach scene with sun, waves and seagulls">
+    <defs>
+      <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3ee"/><stop offset="1" stop-color="#fdf1d2"/></linearGradient>
+      <linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f5e"/><stop offset=".55" stop-color="#b4577a"/><stop offset="1" stop-color="#ff9a6b"/></linearGradient>
+    </defs>
+    <rect width="1200" height="300" fill="url(#skyD)"/>
+    <rect id="skyNight" width="1200" height="300" fill="url(#skyN)" opacity="0" style="transition:opacity .8s"/>
+    <g id="stars" opacity="0" style="transition:opacity .8s" fill="#fff"><circle cx="120" cy="40" r="1.6"/><circle cx="300" cy="80" r="1.2"/><circle cx="520" cy="30" r="1.8"/><circle cx="760" cy="60" r="1.3"/><circle cx="980" cy="35" r="1.7"/><circle cx="1110" cy="90" r="1.2"/><circle cx="640" cy="95" r="1.1"/></g>
+    <g id="sunG" style="transition:transform .9s cubic-bezier(.3,.7,.3,1)">
+      <circle id="sun" cx="900" cy="90" r="42" fill="#ffd166"/><circle cx="900" cy="90" r="64" fill="#ffd166" opacity=".25"><animate attributeName="r" values="58;72;58" dur="5s" repeatCount="indefinite"/></circle>
+    </g>
+    <g id="clouds" fill="#fff" opacity=".85"><g class="cloud c1"><ellipse cx="200" cy="70" rx="50" ry="14"/><ellipse cx="235" cy="60" rx="32" ry="14"/></g><g class="cloud c2"><ellipse cx="620" cy="46" rx="60" ry="13"/><ellipse cx="655" cy="38" rx="34" ry="12"/></g></g>
+    <g id="gulls"></g>
+    <path d="M0 190 Q200 175 400 190 T800 190 T1200 190 V300 H0Z" fill="#3fa7c7" opacity=".9"/>
+    <g class="wv w1"><path d="M0 205 q75 -22 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 V300 H0Z" fill="#2c8fb1" opacity=".85"/></g>
+    <g class="wv w2"><path d="M0 232 q75 -22 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 V300 H0Z" fill="#0b4f6c" opacity=".75"/></g>
+    <g class="wv w3"><path d="M0 262 q75 -22 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 V300 H0Z" fill="#ff7f6b" opacity=".35"/></g>
+  </svg>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= HOME ================= -->
+<div class="view" id="view-home">
+  <h1>Welcome to Long Beach Island</h1>
+  <p class="reveal">Looking for a relaxing, luxurious, and simple getaway? Trying to avoid high-rises, boardwalks, or basic tourist traps? If you’re in the tri-state area of New York, New Jersey, and Pennsylvania, then Long Beach Island could be the choice for you.</p>
+  <p class="reveal">Long Beach Island is a barrier island off the coast of Ocean County, New Jersey, and is a part of the Jersey Shore. The island is very narrow, ranging from only 0.2 to 0.5 miles wide. The island is approximately 18 miles long and is divided into a northern and southern portion. The Route 72 Causeway links with the Manahawkin Bay Bridge, which connects LBI to the mainland, and is the only access point onto the island. On the north side of the island are the communities of Surf City, North Beach, Harvey Cedars, Loveladies, High Bar Harbor, and Barnegat Light. South of the bridge are the communities of Ship Bottom, North Beach Haven, Beach Haven, and Holgate. The northern side of the island typically has more expensive low-density housing, whereas the south side has higher-density, more commercial-based development.</p>
+
+  <section class="panel reveal" aria-labelledby="mapH">
+    <h2 id="mapH">Explore the island</h2>
+    <p class="hint">Tap a town on the map. Everything below the bridge in the middle is “south”; the rest is “north.”</p>
+    <div class="mapwrap">
+      <svg id="map" viewBox="0 0 360 640" role="group" aria-label="Interactive map of Long Beach Island">
+        <rect width="360" height="640" rx="16" fill="var(--water)" opacity=".22"/>
+        <path d="M0 0 H62 Q40 120 58 220 Q30 330 52 430 Q36 540 60 640 H0Z" fill="var(--sand)" opacity=".55"/>
+        <text x="8" y="24" font-size="11" fill="var(--ink)" opacity=".7">Mainland</text>
+        <text x="226" y="620" font-size="11" fill="var(--ink)" opacity=".6">Atlantic Ocean</text>
+        <text x="64" y="620" font-size="11" fill="var(--ink)" opacity=".6">Barnegat Bay</text>
+        <g class="surf"><path d="M175 40 L255 590" stroke="#fff" stroke-width="30" stroke-linecap="round" opacity=".55"/></g>
+        <path d="M150 50 L230 590" stroke="var(--sand)" stroke-width="22" stroke-linecap="round"/>
+        <path id="bridge" d="M52 332 L186 332" stroke="#8a6b4a" stroke-width="6" stroke-dasharray="2 0"/>
+        <text x="70" y="322" font-size="10" fill="var(--ink)">Route 72 Causeway</text>
+        <g id="towns"></g>
+      </svg>
+      <aside class="info" id="townInfo" aria-live="polite">
+        <h3 id="tName">Pick a town</h3>
+        <p id="tText">Tap a dot to see what makes each part of the island different.</p>
+        <p class="chips" id="tLinks"></p>
+        <p class="tiny" id="tMiles"></p>
+      </aside>
+    </div>
+  </section>
+
+  <p class="reveal">LBI has around 10,000 people living on the island on a yearly basis, but the population increases to around 100,000 during the summer, consisting of part-time residents and tourists. The community is largely made up of affluent individuals from New Jersey, New York, Pennsylvania, and Connecticut. Relative to other locations, LBI is about 24 miles north of Atlantic City, 61 miles southeast of Philadelphia, and 101 miles south of New York City. On a clear day, you can see Atlantic City to the south while crossing the Manahawkin Bridge.</p>
+
+  <section class="panel reveal" aria-labelledby="popH">
+    <h2 id="popH">Slide through the year</h2>
+    <label for="month" class="hint">Month: <strong id="monthName">July</strong></label>
+    <input type="range" id="month" min="0" max="11" value="6">
+    <div class="popnum"><span id="popN">100,000</span> <small>people on the island</small></div>
+    <div id="dots" class="dots" aria-hidden="true"></div>
+    <p class="tiny">Each dot ≈ 1,000 people. The year-round (about 10,000) and summer (about 100,000) figures are from this site; the month-by-month curve between them is illustrative only.</p>
+  </section>
+
+  <div class="lh-row reveal">
+    <figure class="floatright lighthouse" id="lh" tabindex="0" role="button" aria-pressed="true" aria-label="Barnegat Lighthouse. Press to switch the lamp on or off.">
+      <svg viewBox="0 0 120 260">
+        <defs><linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#ffd166" stop-opacity=".9"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></linearGradient></defs>
+        <g id="beamG" class="beam"><path d="M60 52 L-120 20 L-120 84Z" fill="url(#beam)"/><path d="M60 52 L240 20 L240 84Z" fill="url(#beam)"/></g>
+        <path d="M44 240 L52 70 H68 L76 240Z" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+        <path d="M47 190 L50 135 H70 L73 190Z" fill="#c0392b"/>
+        <rect x="46" y="60" width="28" height="10" fill="#1f3a46"/>
+        <rect x="50" y="38" width="20" height="22" fill="#ffd166" stroke="#1f3a46" stroke-width="2"/>
+        <path d="M46 38 L60 22 L74 38Z" fill="#1f3a46"/>
+        <rect x="20" y="238" width="80" height="14" rx="4" fill="#f3d9a4"/>
+      </svg>
+      <figcaption>Barnegat Lighthouse (tap to switch the lamp)</figcaption>
+    </figure>
+    <p>LBI’s primary industries include tourism, fishing, and real estate. Tourism plays a large role in supporting the various restaurants and shops around the island, and a few restaurants take a large share of the individuals who visit the island. The island does not contain a boardwalk, and nightlife is relatively limited to a few bars. However, there are various activities such as mini golf, parasailing, jet-skiing, shopping, and enjoying the beaches. The harbor in Barnegat Light provides a great opportunity for recreational fishing or charter boats, and art venues often host events throughout the island.</p>
+    <p class="chips"><a class="chip" href="#living">See things to do →</a></p>
+  </div>
+</div>
+
+<!-- ================= HISTORY ================= -->
+<div class="view" id="view-history" hidden>
+  <h1>History of LBI</h1>
+  <div class="postcards reveal" id="postcards"></div>
+  <p class="tiny center">Illustrated stand-ins for the vintage postcards. Tap one to flip it.</p>
+
+  <p class="reveal">
+    <figure class="floatright flag"><svg viewBox="0 0 160 110" role="img" aria-label="Illustrated pennant"><rect width="160" height="110" rx="8" fill="#0b4f6c"/><path d="M0 70 q20 -14 40 0 t40 0 t40 0 t40 0 V110 H0Z" fill="#3fa7c7"/><path d="M0 88 q20 -14 40 0 t40 0 t40 0 t40 0 V110 H0Z" fill="#ffd166"/><circle cx="118" cy="32" r="14" fill="#ffd166"/><text x="12" y="30" font-size="13" fill="#fff" font-family="georgia">Long Beach</text><text x="12" y="48" font-size="13" fill="#fff" font-family="georgia">Island</text></svg><figcaption>Illustrated pennant</figcaption></figure>
+    Long Beach Island has a rich history dating back to the early 1600s. The Lenape people were the original inhabitants of the island, using it for fishing and clamming due to its abundant natural resources. In the 1690s, more hunters and Europeans began to settle, and Barnegat Inlet, on the north of the island, was a key feature in allowing freight shipments and whaling to arrive from the 17th to the 20th century. The current Barnegat Lighthouse was completed in 1895 and was built by the United States Army Corps of Engineers. The United States Life-Saving Service built a station at Barnegat Light, which still operates today as a United States Coast Guard station.
+  </p>
+
+  <section class="panel reveal" aria-labelledby="tlH">
+    <h2 id="tlH">Timeline</h2>
+    <div class="tl" id="tl" role="tablist" aria-label="Timeline of LBI"></div>
+    <div class="tlcard" id="tlCard" aria-live="polite"><h3 id="tlTitle"></h3><p id="tlText"></p></div>
+    <p class="tiny">Use ← → keys on the timeline, or tap a year.</p>
+  </section>
+
+  <p class="reveal">For a brief period, a train track ran from the Barnegat Bay to Beach Haven, but after severe winter storms in 1920 and 1923, damage caused the railroad to end service, and tourism diminished greatly. After the Ash Wednesday Storm of 1962 destroyed the low-level two-lane bridge that was established for getting onto the island, the current Route 72 Causeway was built in the late 1960s.</p>
+
+  <p class="reveal">
+    <figure class="floatleft beachfig"><svg viewBox="0 0 200 140" role="img" aria-label="Illustrated beach with umbrella"><rect width="200" height="140" fill="#bfe8f5"/><circle cx="160" cy="30" r="16" fill="#ffd166"/><path d="M0 70 q25 -10 50 0 t50 0 t50 0 t50 0 V140 H0Z" fill="#3fa7c7"/><path d="M0 100 Q100 78 200 100 V140 H0Z" fill="#f3d9a4"/><line x1="70" y1="112" x2="78" y2="62" stroke="#8a6b4a" stroke-width="3"/><path d="M52 70 Q74 40 98 70Z" fill="#ff7f6b"/><path d="M52 70 Q63 56 74 70Z M74 70 Q86 56 98 70Z" fill="#fff" opacity=".6"/></svg><figcaption>Illustrated beach</figcaption></figure>
+    A significant storm affected the island again in 2012, when Hurricane Sandy hit. A large portion of residents were evacuated, the ocean connected to the bay in some spots, and streets were covered with up to 4 feet of sand. It was reported that the storm surge reached 9 feet tall, and 18-foot swells severely damaged a significant number of the oceanfront homes. The island was closed for 13 days following the storm, and the damage was severe. The storm led to the development of the dune system, a project initiated by the U.S. Army Corps of Engineers, which requires sand dredging to create large dunes, establishing an elevated barrier between the beach and the oceanfront homes. The project was incredibly divisive, with some homeowners complaining it devalued their homes. Because of this divisiveness, the project was not implemented across the whole island, but remains in place on some beaches.
+  </p>
+
+  <section class="panel reveal" aria-labelledby="stormH" style="clear:both">
+    <h2 id="stormH">Storm simulator</h2>
+    <div class="stats" id="stats"></div>
+    <div class="ctrl">
+      <button class="btn" id="duneBtn" aria-pressed="true">Dunes: ON</button>
+      <button class="btn coral" id="stormBtn">🌊 Send the storm</button>
+    </div>
+    <svg id="storm" viewBox="0 0 600 240" role="img" aria-label="Cross-section of a beach with an optional dune and a house, with a storm surge rising">
+      <rect width="600" height="240" fill="#cfeef7"/>
+      <circle id="stSun" cx="520" cy="40" r="20" fill="#ffd166"/>
+      <g id="stClouds" opacity="0" style="transition:opacity .6s"><ellipse cx="150" cy="40" rx="90" ry="22" fill="#6d7f8c"/><ellipse cx="230" cy="52" rx="70" ry="18" fill="#5b6d7a"/><ellipse cx="420" cy="36" rx="80" ry="20" fill="#6d7f8c"/></g>
+      <path d="M0 190 Q300 172 600 190 V240 H0Z" fill="#f3d9a4"/>
+      <path d="M330 175 Q360 175 372 188 L400 200 L600 200 V240 H330Z" fill="#f3d9a4"/>
+      <path id="dune" d="M290 190 Q340 120 400 190Z" fill="#e6c283" style="transition:transform .8s;transform-origin:345px 190px"/>
+      <g id="house"><rect x="470" y="130" width="70" height="62" fill="#fff" stroke="#0b4f6c" stroke-width="2"/><path d="M462 132 L505 98 L548 132Z" fill="#ff7f6b"/><rect x="484" y="146" width="16" height="16" fill="#3fa7c7"/><rect x="512" y="146" width="16" height="16" fill="#3fa7c7"/><rect x="496" y="168" width="18" height="24" fill="#8a6b4a"/></g>
+      <rect id="water" x="0" y="190" width="600" height="60" fill="#2c8fb1" opacity=".85" style="transition:y 2.2s ease-in-out,height 2.2s ease-in-out"/>
+      <path id="wlip" d="M0 190 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7" style="transition:transform 2.2s ease-in-out"/>
+      <text x="14" y="228" font-size="12" fill="#fff">Atlantic Ocean</text>
+      <text x="470" y="228" font-size="12" fill="var(--ink)">Oceanfront home</text>
+    </svg>
+    <p class="tiny" id="stormMsg">Illustrative diagram, not to scale. Press the button to raise the surge.</p>
+  </section>
+
+  <p class="reveal">The island has not contained a boardwalk since 1944, and mainly attracts family-oriented crowds looking for a quieter beach environment with simple activities. Being a barrier island, LBI is at great risk from sea level rise, and could experience major flooding if scientists' predictions are correct. The Army Corps of Engineers began work on a $75 million project to combat erosion in 2005, which resulted in the dune project mentioned above. Once again, this replenishment is an extremely controversial topic, with some visitors complaining about how it takes away from their property value while others agree it's necessary to protect the island. The Manahawkin Bridge recently underwent a $155 million renovation ending in 2016 that opened a southern span of the bridge, with the original being built over by 2019. One road runs the length of LBI, called County Route 607. Since the island is so narrow, sometimes only 4 or 5 houses lie on either side of this road at any time.</p>
+</div>
+
+<!-- ================= LIVING ================= -->
+<div class="view" id="view-living" hidden>
+  <div class="intro">
+    <h1>Living LBI</h1>
+    <p>LBI has a variety of attractions and things to do. From museums to mini golf, parasailing, and delicious restaurants, LBI has something for everyone. You'll find attractions below broken down by the following categories: history and culture, recreation, shopping, and restaurants. Each attraction has a link to their website for more information.</p>
+  </div>
+  <div class="toolbar" role="search">
+    <div class="chips" id="filters" role="group" aria-label="Filter by category"></div>
+    <input type="search" id="q" placeholder="Search pizza, surf, museum…" aria-label="Search attractions">
+    <button class="btn coral" id="surprise">🎲 Surprise me</button>
+  </div>
+  <p class="tiny" id="townNote" hidden></p>
+  <p id="empty" class="center" hidden>Nothing matches yet. Try clearing the filters.</p>
+  <div id="cats"></div>
+</div>
+
+</main>
+
+<footer><p>&copy; 2026 Visit LBI. All rights reserved.</p></footer>
+
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* ---------- routing ---------- */
+var VIEWS={home:'Welcome to Long Beach Island',history:'History of LBI',living:'Living LBI'};
+function route(){
+  var h=(location.hash||'').slice(1);if(!VIEWS[h])h='home';
+  $$('.view').forEach(function(v){v.hidden=v.id!=='view-'+h});
+  $$('nav a[data-view]').forEach(function(a){if(a.dataset.view===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.title=VIEWS[h]+' | Visit LBI';
+  window.scrollTo(0,0);
+  observe();
+  if(h==='living')renderCards();
+}
+window.addEventListener('hashchange',route);
+$('#skip').addEventListener('click',function(e){e.preventDefault();$('#main').focus()});
+
+/* ---------- reveal ---------- */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12}):null;
+function observe(){$$('.view:not([hidden]) .reveal:not(.on)').forEach(function(el){io?io.observe(el):el.classList.add('on')})}
+
+/* ---------- sunset mode ---------- */
+var mb=$('#modeBtn');
+function setMode(on){
+  document.body.classList.toggle('sunset',on);mb.setAttribute('aria-pressed',on);mb.textContent=on?'☀️ Daytime':'🌅 Sunset';
+  $('#skyNight').setAttribute('opacity',on?1:0);$('#stars').setAttribute('opacity',on?1:0);
+  $('#sunG').style.transform=on?'translate(-420px,130px)':'';
+  $('#clouds').setAttribute('opacity',on?.35:.85);
+  store('lbi-mode',on?'1':'0');
+}
+mb.addEventListener('click',function(){setMode(!document.body.classList.contains('sunset'))});
+
+/* ---------- hero: gulls + ripples ---------- */
+function gull(y){
+  var g=document.createElementNS(NS,'g');g.setAttribute('class','gull');g.style.setProperty('--y',y+'px');
+  g.innerHTML='<path d="M-14 0 Q-7 -9 0 0 Q7 -9 14 0" fill="none" stroke="#1f3a46" stroke-width="2.5" stroke-linecap="round"/>';
+  $('#gulls').appendChild(g);setTimeout(function(){g.remove()},9500);
+}
+$('#hero').addEventListener('click',function(e){var r=$('#scene').getBoundingClientRect();gull(Math.max(30,Math.min(170,(e.clientY-r.top)*300/r.height)))});
+document.addEventListener('click',function(e){var d=document.createElement('div');d.className='ripple';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},800)});
+setTimeout(function(){gull(60)},900);setInterval(function(){if($$('.gull').length<3)gull(40+Math.random()*100)},12000);
+window.addEventListener('scroll',function(){var y=Math.min(window.scrollY,400);$('#sun').setAttribute('cy',90+y*.12)},{passive:true});
+
+/* ---------- attraction data ---------- */
+var CATS={history:{t:'History and Culture',e:'🏛️',g:['#0b4f6c','#3fa7c7']},rec:{t:'Recreation',e:'🏄',g:['#2c8fb1','#7fd3ee']},shop:{t:'Shopping',e:'🛍️',g:['#ff7f6b','#ffd166']},eat:{t:'Restaurants',e:'🍽️',g:['#f2a65a','#ff7f6b']}};
+var D=[
+['history','Tuckerton Seaport & Baymen’s Museum',['Mainland'],'Address: 120 W Main St, Tuckerton, NJ 08087','Phone: 609-296-8868','https://www.tuckertonseaport.org',['Learn about the history, art, and environment of Barnegat Bay and Pinelands','Also offers boat rides and scenic tours'],'🦪'],
+['history','New Jersey Maritime Museum',['Beach Haven'],'Address: 528 Dock Rd, Beach Haven, New Jersey, 08008','Phone: 609-492-0202','https://www.njmaritimemuseum.org',['Learn about maritime history and view artifacts from the entire state of New Jersey','Located in Beach Haven'],'⚓'],
+['rec','Thundering Surf Waterpark',['Beach Haven'],'Address: 300 Taylor Ave, Beach Haven, NJ 08008','Phone: 609-492-4200','https://www.thunderingsurf.com',['Waterpark with a mini golf course for all ages, with body slides, racer slides, a lazy river, and more','Open seasonally during summer'],'🌊'],
+['rec','South End Surf N Paddle',['Beach Haven'],'Address: 220 S Bay Ave, Beach Haven, NJ','Phone: 609-492-8823','https://southendsurfnpaddle.com/',['Kids surf camp, surf lessons for kids and adults','Stand-up paddleboard tours available as well'],'🏄'],
+['rec','The Boatyard',['Mainland'],'Address: 2304 E Bay Ave, Manahawkin, NJ 08050','Phone: 609-494-1371','https://theboatyardnj.com/',['Doubling as a spot for food and drinks and a recreation destination, the Boatyard is a spot for casual meals, lawn games, and great views of the bay.','Docking for boats is available'],'⛵'],
+['rec','Causeway Marine Boat Rentals',['Mainland'],'Address: 2304 E Bay Ave, Manahawkin, NJ 08050','Phone: 609-494-1371','https://www.causewaymarine.com/',['Skiff, pontoon, and kayak rentals','Baithouse with fishing essentials also available'],'🎣'],
+['rec','LBI Parasail',['Barnegat Light'],'Address: Lighthouse Marina, W 6th St, Barnegat Light, NJ 08006','Phone: 609-361-6100','https://lbiparasail.net/',['Enjoy the views of LBI and go parasailing','8am – 8pm, Memorial Day through Labor Day'],'🪂'],
+['rec','Fantasy Island',['Beach Haven'],'Address: 750 N Bay Ave, Beach Haven, NJ 08008','Phone: 609-492-4000','https://www.fantasyislandpark.com',['Amusement park located in Beach Haven','Rides, arcade, and fun for the whole family'],'🎡'],
+['shop','Bay Village',['Beach Haven'],'Address: 830 N Bay Ave, Beach Haven, NJ United States 08008','','https://www.bayvillagelbi.com/',['23 shops and eateries including apparel, pizza, gifts, and more','Near Fantasy Island and neighboring waterpark'],'🏘️'],
+['shop','Ron Jon Surf Shop',['Ship Bottom'],'Address: 201 9th and Central Avenue, Ship Bottom, NJ 08008','Phone: 609-494-8844','https://www.ronjonsurfshop.com/store/ship-bottom-new-jersey',['The “Original” Ron Jon Surf Shop, which opened in 1961','A must-see destination for visiting LBI, with clothes, surfboards, and everything you need for the beach'],'🏄‍♂️'],
+['shop','Farias Surf Shop',['Ship Bottom'],'Address: 2800 Long Beach Blvd, Ship Bottom, NJ 08008','Phone: 609-494-7368','https://www.fariassurf.com/',['An authentic surf shop with products from brands like RVCA and Jetty','Locals recommend Farias as one of the best places to shop on the island'],'👕'],
+['shop','Surf City 5 & 10',['Surf City'],'Address: 411 Long Beach Blvd, Surf City, NJ 08008','Phone: 609-494-1872','https://www.facebook.com/SurfCity5and10/',['Another local favorite, the best place to go on any rainy day','Toys, taffy, puzzles, and all the fun items to keep you occupied'],'🧸'],
+['shop','B&B Department Store',['Ship Bottom'],'Address: 901 Central Ave, Ship Bottom, NJ 08008','Phone: 609-361-0760','https://bnbdepartmentstore.com/',['Hidden gem of clothes and beach gear located next to Ron Jon','Great products without all of the tourist traffic'],'🩴'],
+['eat','Wally’s',['Surf City'],'Address: 712 Long Beach Blvd, Surf City, NJ 08008','Phone: 609-494-1667','https://www.wallyslbi.com/',['An island favorite, serving breakfast, lunch, and dinner','American comfort food, high quality, fair price, casual dining, BYOB'],'🍳'],
+['eat','Panzone’s',['Surf City','Beach Haven'],'Surf City Address: 2117 Long Beach Blvd, Surf City, NJ 08008<br>Surf City Phone: 609-494-1114<br>Beach Haven Address: 1106 N Bay Ave, Beach Haven, NJ 08008<br>Beach Haven Phone: 609-492-5103','','https://panzones.com/',['The best pizza on LBI, two seasonal restaurants','One in Beach Haven, one in Surf City'],'🍕'],
+['eat','Neptune Market',['Harvey Cedars'],'Address: 8014 Long Beach Blvd, Harvey Cedars, NJ 08008','Phone: 609-494-2619','https://www.neptunemarketlbi.com/',['A dining, market, and grocery location all in one','Delicious cheesesteaks, fresh seafood, premium meats, local ingredients'],'🦞'],
+['eat','Russo’s',['Ship Bottom'],'Address: 1415 Long Beach Blvd #3, Ship Bottom, NJ 08008','Phone: 609-342-1506','https://russoslbi.com/',['The best Italian food on the island, BYOB','Small dining area, reservations usually required, worth the wait'],'🍝'],
+['eat','Salt Kitchen and Bar (Hotel LBI)',['Ship Bottom'],'Address: 350 W 8th St, Ship Bottom, NJ 08008','Phone: 609-991-8001','https://www.hotellbi.com',['Upscale dining with food from local farmers and fishermen','Reservations required, outdoor seating available, premium price point'],'🥂'],
+['eat','Scojo’s Eatery',['Surf City'],'Address: 307 Long Beach Blvd, Surf City, NJ 08008','Phone: 609-494-8661','https://www.scojosnj.com/',['Popular among locals and tourists, family-friendly','Breakfast and lunch only, casual spot, outdoor seating available'],'🥞'],
+['eat','Bagels and Beyond',['Surf City'],'Address (Surf City Location): 1616 N Long Beach Boulevard, Surf City, NJ 08008','Phone (Surf City Location): 609-494-4848','https://bagelsandbeyond.net/',['Multiple locations, delicious bagels, sandwiches, and pastries','Open from morning to afternoon, seasonally'],'🥯'],
+['eat','Burger25',['Ship Bottom'],'Address: 1915 Long Beach Blvd, Ship Bottom, NJ 08008','Phone: 609-879-2525','https://www.burger25.com',['Casual, family-friendly restaurant with burgers, sides, and milkshakes','Affordable price point; indoor seating fills up quickly'],'🍔'],
+['eat','Surf City Hotel',['Surf City'],'Address: 800 Long Beach Blvd, Surf City, NJ 08008','Phone: 609-494-7281','https://www.surfcityhotel.com',['Steps from the beach; acts as a hotel, restaurant, sushi bar, and live entertainment venue all in one','Outdoor seating available, beautiful backyard space, seasonal menus'],'🍣']
+].map(function(a,i){return{id:i,cat:a[0],name:a[1],towns:a[2],addr:a[3],phone:a[4],url:a[5],pts:a[6],em:a[7]}});
+
+/* ---------- map ---------- */
+var T=[
+['Barnegat Light',.02,'The northern tip. Barnegat Lighthouse, completed in 1895, and the harbor are here, with recreational fishing and charter boats. A Coast Guard station operates at the site of the old Life-Saving Service station.'],
+['High Bar Harbor',.11,'One of the northern communities, where housing tends to be more expensive and low-density.'],
+['Loveladies',.2,'A quiet northern community with the island’s typical low-density, higher-end housing.'],
+['Harvey Cedars',.3,'North-side community with a market, grocery and dining all in one.'],
+['North Beach',.38,'Another northern community, narrow and residential, with only a few houses on either side of the road.'],
+['Surf City',.45,'North of the bridge. Home to breakfast spots, pizza, a classic five-and-dime for rainy days and a beachside hotel.'],
+['Ship Bottom',.54,'The Route 72 Causeway lands here, the only way on or off the island. Surf shops, a department store and some of the island’s best-loved restaurants.'],
+['North Beach Haven',.66,'South of the bridge, where housing gets denser and development more commercial.'],
+['Beach Haven',.8,'The commercial heart of the south: waterpark, amusement rides, shops, surf lessons and a maritime museum.'],
+['Holgate',.96,'The southern tip of the island, with higher-density development than the north.']
+];
+var MI={'Barnegat Light':'About 18 miles from here to the southern tip.','Ship Bottom':'About 24 miles north of Atlantic City, 61 miles southeast of Philadelphia and 101 miles south of New York City (for the island overall).'};
+var g=$('#towns');
+function pos(t){return[150+80*t,50+540*t]}
+T.forEach(function(t){
+  var p=pos(t[1]),el=document.createElementNS(NS,'g');el.setAttribute('class','town');el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',t[0]);
+  el.innerHTML='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8"/><text x="'+(p[0]+16)+'" y="'+(p[1]+4)+'">'+t[0]+'</text>';
+  el.addEventListener('click',function(){pick(t[0],el)});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(t[0],el)}});
+  g.appendChild(el);
+});
+var mainland=document.createElementNS(NS,'g');mainland.setAttribute('class','town');mainland.setAttribute('tabindex','0');mainland.setAttribute('role','button');mainland.setAttribute('aria-label','Mainland');
+mainland.innerHTML='<circle cx="52" cy="332" r="8"/><text x="8" y="356">Manahawkin</text>';
+mainland.addEventListener('click',function(){pick('Mainland',mainland)});mainland.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick('Mainland',mainland)}});
+g.appendChild(mainland);
+function pick(name,el){
+  $$('.town').forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');
+  var t=T.filter(function(x){return x[0]===name})[0];
+  $('#tName').textContent=name==='Mainland'?'Manahawkin & the mainland':name;
+  $('#tText').textContent=t?t[2]:'The mainland side of the bridge. The Route 72 Causeway links with the Manahawkin Bay Bridge here. Nearby you’ll find boat rentals and bayside dining, and the Tuckerton Seaport is up the road.';
+  var L=D.filter(function(d){return d.towns.indexOf(name)>-1});
+  $('#tLinks').innerHTML=L.length?L.map(function(d){return'<span class="chip small" style="cursor:default">'+d.em+' '+d.name.replace('&','&amp;')+'</span>'}).join('')+'<a class="chip small" href="#living" data-town="'+name+'">Show on Living LBI →</a>':'<span class="tiny">No listed attractions here, but it’s a lovely spot to wander.</span>';
+  $('#tMiles').textContent=MI[name]||'';
+  var a=$('#tLinks a');if(a)a.addEventListener('click',function(){townFilter=name});
+}
+
+/* ---------- population ---------- */
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var CURVE=[10,10,11,14,25,60,100,100,45,18,11,10];
+var dots=$('#dots');for(var i=0;i<100;i++)dots.appendChild(document.createElement('i'));
+var di=$$('i',dots);
+function pop(){var m=+$('#month').value,p=CURVE[m];$('#monthName').textContent=MN[m];$('#popN').textContent=(p*1000).toLocaleString();di.forEach(function(d,i){d.classList.toggle('on',i<p)})}
+$('#month').addEventListener('input',pop);pop();
+
+/* ---------- lighthouse ---------- */
+var lh=$('#lh');function tlh(){var off=lh.classList.toggle('off');lh.setAttribute('aria-pressed',!off)}
+lh.addEventListener('click',tlh);lh.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tlh()}});
+
+/* ---------- postcards ---------- */
+var PC=[
+['<rect width="300" height="200" fill="#9fd9ea"/><circle cx="230" cy="50" r="24" fill="#ffd166"/><path d="M0 110 q38 -12 75 0 t75 0 t75 0 t75 0 V200 H0Z" fill="#3fa7c7"/><path d="M0 150 Q150 120 300 150 V200 H0Z" fill="#f3d9a4"/><rect x="60" y="100" width="14" height="50" fill="#fff" stroke="#c0392b"/>','Greetings from Long Beach Island. Weather lovely, sand everywhere. Wish you were here!'],
+['<rect width="300" height="200" fill="#fdebc8"/><rect y="120" width="300" height="80" fill="#e6c283"/><path d="M0 120 L300 120" stroke="#8a6b4a" stroke-width="4"/><path d="M20 120 v-20 M70 120 v-20 M120 120 v-20 M170 120 v-20 M220 120 v-20 M270 120 v-20" stroke="#8a6b4a" stroke-width="4"/><path d="M0 100 H300" stroke="#8a6b4a" stroke-width="4"/><circle cx="60" cy="40" r="20" fill="#ff7f6b"/>','The train brought us right to the shore. Rail service ended after the storms of 1920 and 1923.'],
+['<rect width="300" height="200" fill="#7fb7c9"/><path d="M0 130 q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 V200 H0Z" fill="#0b4f6c"/><path d="M60 130 L150 60 L240 130Z" fill="#fff"/><path d="M150 60 V130" stroke="#ff7f6b" stroke-width="4"/><path d="M60 130 H240" stroke="#0b4f6c" stroke-width="5"/>','Out on the bay at sunset. A boardwalk once ran here, but not since 1944.']
+];
+var pcw=$('#postcards');
+PC.forEach(function(p,i){var b=document.createElement('button');b.className='pc';b.setAttribute('aria-label','Vintage postcard '+(i+1)+', tap to flip');
+  b.innerHTML='<div><div class="f"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">'+p[0]+'<rect width="300" height="200" fill="#a67c3c" opacity=".18"/></svg></div><div class="b">'+p[1]+'</div></div>';
+  b.addEventListener('click',function(){b.classList.toggle('flip')});pcw.appendChild(b)});
+
+/* ---------- timeline ---------- */
+var TL=[
+['1600s','The Lenape arrive first','The Lenape people were the original inhabitants of the island, using it for fishing and clamming because of its abundant natural resources.'],
+['1690s','Settlers and whalers','More hunters and Europeans began to settle. Barnegat Inlet, on the north end, let freight and whaling ships arrive from the 17th to the 20th century.'],
+['1895','Barnegat Lighthouse','The current Barnegat Lighthouse was completed by the U.S. Army Corps of Engineers. The Life-Saving Service station at Barnegat Light still operates today as a Coast Guard station.'],
+['1920–23','Storms end the railroad','For a brief period a train ran from Barnegat Bay to Beach Haven. After severe winter storms in 1920 and 1923, service ended and tourism diminished greatly.'],
+['1944','The last boardwalk','The island has not had a boardwalk since 1944, and it has leaned into a quieter, family-oriented beach experience.'],
+['1962','Ash Wednesday Storm','The storm destroyed the low-level two-lane bridge onto the island. The current Route 72 Causeway followed in the late 1960s.'],
+['2005','The erosion project begins','The Army Corps of Engineers began a $75 million project to combat erosion, which led to the dune work. It remains controversial.'],
+['2012','Hurricane Sandy','Residents were evacuated, the ocean met the bay in places and streets were buried in up to 4 feet of sand. The island was closed for 13 days. The storm led to the dune system.'],
+['2016','Manahawkin Bridge renovation','A $155 million renovation ended in 2016 and opened a southern span, with the original built over by 2019.']
+];
+var tl=$('#tl');
+TL.forEach(function(e,i){var b=document.createElement('button');b.setAttribute('role','tab');b.textContent=e[0];b.addEventListener('click',function(){sel(i)});tl.appendChild(b)});
+function sel(i){var bs=$$('button',tl);bs.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});bs[i].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  $('#tlTitle').textContent=TL[i][0]+': '+TL[i][1];$('#tlText').textContent=TL[i][2];var c=$('#tlCard');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');tl.dataset.i=i}
+tl.addEventListener('keydown',function(e){var i=+tl.dataset.i;if(e.key==='ArrowRight'&&i<TL.length-1){sel(i+1);$$('button',tl)[i+1].focus()}if(e.key==='ArrowLeft'&&i>0){sel(i-1);$$('button',tl)[i-1].focus()}});
+sel(0);
+
+/* ---------- storm ---------- */
+$('#stats').innerHTML=[['13','days closed'],['9 ft','storm surge'],['18 ft','swells'],['4 ft','sand on streets']].map(function(s){return'<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('');
+var dunesOn=true,stormed=false;
+$('#duneBtn').addEventListener('click',function(){dunesOn=!dunesOn;this.setAttribute('aria-pressed',dunesOn);this.textContent='Dunes: '+(dunesOn?'ON':'OFF');$('#dune').style.transform=dunesOn?'':'scaleY(0)'});
+$('#stormBtn').addEventListener('click',function(){
+  stormed=!stormed;var w=$('#water'),l=$('#wlip'),c=$('#stClouds'),h=$('#house'),m=$('#stormMsg');
+  if(stormed){
+    var y=dunesOn?150:90;w.setAttribute('y',y);w.setAttribute('height',240-y);l.style.transform='translateY('+(y-190)+'px)';c.setAttribute('opacity',1);this.textContent='☀️ Calm the sea';
+    m.textContent=dunesOn?'With the dune in place, the surge is held back from the oceanfront home. (Illustrative, not to scale.)':'With no dune, the water reaches the oceanfront home. (Illustrative, not to scale.)';
+    if(!dunesOn){h.classList.add('shake');setTimeout(function(){h.classList.remove('shake')},2000)}
+  }else{w.setAttribute('y',190);w.setAttribute('height',60);l.style.transform='';c.setAttribute('opacity',0);this.textContent='🌊 Send the storm';m.textContent='Illustrative diagram, not to scale. Press the button to raise the surge.'}
+});
+
+/* ---------- living LBI ---------- */
+var filt='all',townFilter=null,favs={};
+try{favs=JSON.parse(store('lbi-favs')||'{}')||{}}catch(e){favs={}}
+var FL=[['all','All'],['history','History'],['rec','Recreation'],['shop','Shopping'],['eat','Restaurants'],['fav','♥ Saved']];
+var fc=$('#filters');
+FL.forEach(function(f){var b=document.createElement('button');b.className='chip';b.textContent=f[1];b.dataset.f=f[0];b.setAttribute('aria-pressed',f[0]==='all');b.addEventListener('click',function(){filt=f[0];$$('button',fc).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f===filt)});renderCards()});fc.appendChild(b)});
+$('#q').addEventListener('input',renderCards);
+function esc(s){return s.replace(/&/g,'&amp;')}
+function renderCards(){
+  var q=$('#q').value.trim().toLowerCase(),box=$('#cats'),n=0;box.innerHTML='';
+  var tn=$('#townNote');if(townFilter){tn.hidden=false;tn.innerHTML='Showing places in <strong>'+townFilter+'</strong>. <button class="chip small" id="clrT">Clear ✕</button>';$('#clrT').onclick=function(){townFilter=null;renderCards()}}else tn.hidden=true;
+  Object.keys(CATS).forEach(function(k){
+    var L=D.filter(function(d){
+      if(d.cat!==k)return false;if(filt==='fav'&&!favs[d.id])return false;if(filt!=='all'&&filt!=='fav'&&filt!==k)return false;
+      if(townFilter&&d.towns.indexOf(townFilter)<0)return false;
+      if(q&&(d.name+' '+d.pts.join(' ')+' '+d.towns.join(' ')).toLowerCase().indexOf(q)<0)return false;return true});
+    if(!L.length)return;n+=L.length;
+    var s=document.createElement('section');s.className='category';
+    s.innerHTML='<h2>'+CATS[k].t+'</h2><div class="card-grid"></div>';var gr=$('.card-grid',s);
+    L.forEach(function(d){
+      var c=document.createElement('article');c.className='card';c.id='card-'+d.id;c.style.setProperty('--g1',CATS[k].g[0]);c.style.setProperty('--g2',CATS[k].g[1]);
+      c.innerHTML='<div class="banner" aria-hidden="true">'+d.em+'</div><button class="heart" aria-pressed="'+!!favs[d.id]+'" aria-label="Save '+esc(d.name)+'">'+(favs[d.id]?'♥':'♡')+'</button><h3>'+esc(d.name)+'</h3><p class="contact">'+(d.addr.indexOf('<br>')>-1?d.addr:esc(d.addr))+(d.phone?'<br>'+d.phone:'')+'</p><ul>'+d.pts.map(function(p){return'<li>'+p+'</li>'}).join('')+'</ul><a class="go" href="'+d.url+'" target="_blank" rel="noopener">Visit website ↗</a>';
+      $('.heart',c).addEventListener('click',function(e){var on=!favs[d.id];if(on)favs[d.id]=1;else delete favs[d.id];store('lbi-favs',JSON.stringify(favs));this.setAttribute('aria-pressed',on);this.textContent=on?'♥':'♡';if(filt==='fav'&&!on)renderCards()});
+      gr.appendChild(c)});
+    box.appendChild(s)});
+  $('#empty').hidden=n>0;
+}
+$('#surprise').addEventListener('click',function(){
+  filt='all';townFilter=null;$('#q').value='';$$('button',fc).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==='all')});renderCards();
+  var d=D[Math.floor(Math.random()*D.length)],c=$('#card-'+d.id);c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(function(){c.classList.remove('flash')},1500)});
+
+/* ---------- init ---------- */
+if(store('lbi-mode')==='1')setMode(true);
+route();
+})();
+</script>
+</body>
+</html>
